@@ -1,72 +1,121 @@
-# Emotion detection using deep learning
+🔹 1. Emotion Detection (AI Project)
+# Emotion Detection using Deep Learning 🎭
 
-## Introduction
+This project detects human emotions from facial expressions using **OpenCV** and **Deep Learning (CNN model)**.
 
-This project aims to classify the emotion on a person's face into one of **seven categories**, using deep convolutional neural networks. The model is trained on the **FER-2013** dataset which was published on International Conference on Machine Learning (ICML). This dataset consists of 35887 grayscale, 48x48 sized face images with **seven emotions** - angry, disgusted, fearful, happy, neutral, sad and surprised.
+## 🔹 Features
+- Detects emotions like Happy, Sad, Angry, Neutral, etc.
+- Real-time detection using webcam input.
+- Preprocessing pipeline with OpenCV.
+- Trained CNN model with high accuracy.
 
-## Dependencies
+## 🔹 Tech Stack
+- Python, OpenCV, TensorFlow/Keras
+- NumPy, Matplotlib
+- Flask (for API deployment)
 
-* Python 3, [OpenCV](https://opencv.org/), [Tensorflow](https://www.tensorflow.org/)
-* To install the required packages, run `pip install -r requirements.txt`.
-
-## Basic Usage
-
-The repository is currently compatible with `tensorflow-2.0` and makes use of the Keras API using the `tensorflow.keras` library.
-
-* First, clone the repository and enter the folder
-
+## 🔹 How to Run
 ```bash
-git clone https://github.com/atulapra/Emotion-detection.git
-cd Emotion-detection
-```
+git clone https://github.com/Deepanshujoshi555/emotion-detection-ai.git
+cd emotion-detection-ai
+pip install -r requirements.txt
+python main.py
 
-* Download the FER-2013 dataset inside the `src` folder.
+🔹 Future Improvements
 
-* If you want to train this model, use:  
+Deploy model using Flask/FastAPI.
 
+Add voice-based emotion detection.
+
+Optimize model for mobile devices.
+
+👨‍💻 Customized & Maintained by Deepanshu Joshi (AI/ML Engineer)
+
+
+---
+
+# 🔹 2. Django + React E-Commerce (Full Stack Project)
+
+```markdown
+# Full Stack E-Commerce App 🛒
+
+A complete **E-Commerce web application** built using **Django (Backend)** and **React (Frontend)**.
+
+## 🔹 Features
+- User authentication & authorization
+- Product catalog & search
+- Shopping cart & checkout
+- Order management system
+- REST APIs with Django REST Framework
+
+## 🔹 Tech Stack
+- Django, Django REST Framework
+- React.js, Bootstrap
+- PostgreSQL / MySQL
+- Docker (for deployment)
+
+## 🔹 How to Run
 ```bash
-cd src
-python emotions.py --mode train
-```
+# Backend
+cd backend
+pip install -r requirements.txt
+python manage.py runserver
 
-* If you want to view the predictions without training again, you can download the pre-trained model from [here](https://drive.google.com/file/d/1FUn0XNOzf-nQV7QjbBPA6-8GLoHNNgv-/view?usp=sharing) and then run:  
+# Frontend
+cd frontend
+npm install
+npm start
 
+🔹 Future Improvements
+
+Add payment gateway (Stripe/Razorpay)
+
+Deploy on AWS/GCP
+
+Add recommendation system using ML
+
+👨‍💻 Customized & Maintained by Deepanshu Joshi
+
+
+---
+
+# 🔹 3. ML Model Deployment with Docker (DevOps Project)
+
+```markdown
+# ML Model Deployment with Docker & Flask 🐳
+
+This project demonstrates how to **deploy a Machine Learning model** using **Flask API** and **Docker containers**.
+
+## 🔹 Features
+- Pretrained ML model for predictions
+- Flask API endpoint
+- Dockerized environment
+- Easy deployment to cloud platforms (AWS, GCP, Azure)
+
+## 🔹 Tech Stack
+- Python, Flask
+- Scikit-learn
+- Docker, Docker Compose
+- GitHub Actions (CI/CD)
+
+## 🔹 How to Run
 ```bash
-cd src
-python emotions.py --mode display
-```
+git clone https://github.com/Deepanshujoshi555/ml-deployment-docker.git
+cd ml-deployment-docker
 
-* The folder structure is of the form:  
-  src:
-  * data (folder)
-  * `emotions.py` (file)
-  * `haarcascade_frontalface_default.xml` (file)
-  * `model.h5` (file)
+# Build Docker image
+docker build -t ml-api .
 
-* This implementation by default detects emotions on all faces in the webcam feed. With a simple 4-layer CNN, the test accuracy reached 63.2% in 50 epochs.
+# Run container
+docker run -p 5000:5000 ml-api
 
-![Accuracy plot](imgs/accuracy.png)
+🔹 Future Improvements
 
-## Data Preparation (optional)
+Deploy on AWS Elastic Beanstalk
 
-* The [original FER2013 dataset in Kaggle](https://www.kaggle.com/deadskull7/fer2013) is available as a single csv file. I had converted into a dataset of images in the PNG format for training/testing.
+Add CI/CD pipeline
 
-* In case you are looking to experiment with new datasets, you may have to deal with data in the csv format. I have provided the code I wrote for data preprocessing in the `dataset_prepare.py` file which can be used for reference.
+Monitor API with Prometheus + Grafana
 
-## Algorithm
+👨‍💻 Customized & Maintained by Deepanshu Joshi
 
-* First, the **haar cascade** method is used to detect faces in each frame of the webcam feed.
-
-* The region of image containing the face is resized to **48x48** and is passed as input to the CNN.
-
-* The network outputs a list of **softmax scores** for the seven classes of emotions.
-
-* The emotion with maximum score is displayed on the screen.
-
-## References
-
-* "Challenges in Representation Learning: A report on three machine learning contests." I Goodfellow, D Erhan, PL Carrier, A Courville, M Mirza, B
-   Hamner, W Cukierski, Y Tang, DH Lee, Y Zhou, C Ramaiah, F Feng, R Li,  
-   X Wang, D Athanasakis, J Shawe-Taylor, M Milakov, J Park, R Ionescu,
-   M Popescu, C Grozea, J Bergstra, J Xie, L Romaszko, B Xu, Z Chuang, and
-   Y. Bengio. arXiv 2013.
